@@ -1,0 +1,723 @@
+```
+<!-- Fonts -->
+<link rel="preconnect" href="[https://fonts.googleapis.com](https://fonts.googleapis.com)">
+<link rel="preconnect" href="[https://fonts.gstatic.com](https://fonts.gstatic.com)" crossorigin>
+<link href="[https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;700&family=Rajdhani:wght@500;600;700&family=Space+Mono:wght@400;700&display=swap](https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;700&family=Rajdhani:wght@500;600;700&family=Space+Mono:wght@400;700&display=swap)" rel="stylesheet">
+
+<!-- Icons -->
+<link href="[https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css](https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css)" rel="stylesheet">
+
+<style>
+    :root {
+        --energy-black: #0A0A0C;
+        --deep-navy: #060814;
+        --electric-red: #E8001A;
+        --volt-orange: #FF4500;
+        --neon-amber: #FFB800;
+        --cool-blue: #00C2FF;
+        --pure-white: #FFFFFF;
+        --muted-text: #9CA3AF;
+        --card-bg: #111118;
+        --glass: rgba(255, 255, 255, 0.05);
+        --gradient-primary: linear-gradient(135deg, #E8001A, #FF4500);
+    }
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        cursor: none; /* Custom cursor implementation */
+    }
+
+    html {
+        scroll-behavior: smooth;
+        background-color: var(--energy-black);
+        overflow-x: hidden;
+    }
+
+    body {
+        font-family: 'DM Sans', sans-serif;
+        color: var(--pure-white);
+        line-height: 1.6;
+        overflow-x: hidden;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--energy-black); }
+    ::-webkit-scrollbar-thumb { background: var(--electric-red); border-radius: 10px; }
+
+    /* Typography Styles */
+    h1, h2, h3, .brand-font { font-family: 'Bebas Neue', cursive; text-transform: uppercase; letter-spacing: 0.05em; }
+    .tech-font { font-family: 'Rajdhani', sans-serif; text-transform: uppercase; }
+    .mono-font { font-family: 'Space Mono', monospace; text-transform: uppercase; }
+
+    /* Custom Cursor */
+    #cursor-dot {
+        width: 8px;
+        height: 8px;
+        background: var(--electric-red);
+        position: fixed;
+        pointer-events: none;
+        z-index: 10000;
+        border-radius: 50%;
+        transition: transform 0.1s ease;
+    }
+
+    /* Layout Utilities */
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+    .section-padding { padding: 100px 0; }
+    .glass-card { background: var(--glass); border: 1px solid rgba(255,255,255,0.08); backdrop-filter: blur(12px); border-radius: 16px; }
+    .btn-pill { border-radius: 50px; padding: 12px 32px; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; transition: 0.3s; }
+    .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s ease-out; }
+    .reveal.active { opacity: 1; transform: translateY(0); }
+
+    /* Navbar */
+    nav {
+        position: fixed;
+        top: 0;
+        width: 100%;
+        height: 64px;
+        display: flex;
+        align-items: center;
+        z-index: 1000;
+        background: rgba(10, 10, 12, 0.92);
+        backdrop-filter: blur(12px);
+        transition: 0.3s;
+    }
+    nav.scrolled { border-bottom: 1px solid var(--electric-red); }
+    .nav-inner { display: flex; justify-content: space-between; align-items: center; width: 100%; }
+    .logo { font-size: 28px; color: var(--pure-white); text-decoration: none; }
+    .logo span { color: var(--electric-red); }
+    .nav-links { display: flex; gap: 32px; align-items: center; }
+    .nav-links a { color: var(--muted-text); text-decoration: none; font-size: 14px; font-weight: 500; text-transform: uppercase; position: relative; }
+    .nav-links a::after { content: ''; width: 0; height: 2px; background: var(--electric-red); position: absolute; bottom: -4px; left: 0; transition: 0.3s; }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-links a:hover { color: var(--pure-white); }
+    .nav-links .buy-btn { background: var(--electric-red); color: white; padding: 8px 20px; border-radius: 50px; }
+
+    /* Hero Section */
+    #hero {
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        position: relative;
+        overflow: hidden;
+        background: var(--energy-black);
+    }
+    .hero-orb-1 { position: absolute; top: -10%; right: -5%; width: 600px; height: 600px; background: radial-gradient(circle, rgba(232,0,26,0.2) 0%, transparent 70%); filter: blur(120px); pointer-events: none; }
+    .hero-orb-2 { position: absolute; bottom: -10%; left: -5%; width: 400px; height: 400px; background: radial-gradient(circle, rgba(0,194,255,0.15) 0%, transparent 70%); filter: blur(80px); pointer-events: none; }
+    .noise-overlay { position: absolute; inset: 0; opacity: 0.04; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='[http://www.w3.org/2000/svg'%3E%3Cfilter](http://www.w3.org/2000/svg'%3E%3Cfilter) id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E"); pointer-events: none; }
+    
+    .hero-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; align-items: center; width: 100%; gap: 40px; }
+    .eyebrow { color: var(--electric-red); font-size: 12px; letter-spacing: 0.3em; margin-bottom: 16px; display: block; }
+    .hero-content h1 { font-size: 96px; line-height: 0.95; margin-bottom: 24px; }
+    .gradient-text { background: linear-gradient(to right, #E8001A, #FFB800); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-shadow: 0 0 30px rgba(232,0,26,0.3); }
+    .hero-sub { color: var(--muted-text); font-size: 18px; max-width: 480px; margin-bottom: 32px; }
+    .hero-btns { display: flex; gap: 16px; margin-bottom: 40px; }
+    .btn-primary { background: var(--gradient-primary); color: white; border: none; box-shadow: 0 10px 20px -10px rgba(232,0,26,0.5); }
+    .btn-primary:hover { transform: scale(1.04); box-shadow: 0 0 30px rgba(232,0,26,0.5); }
+    .btn-secondary { border: 1.5px solid var(--electric-red); color: white; }
+    .btn-secondary:hover { background: rgba(232,0,26,0.1); }
+    .trust-strip { display: flex; gap: 24px; color: var(--muted-text); font-size: 14px; }
+    .trust-strip span { display: flex; align-items: center; gap: 8px; }
+
+    /* CSS Can Illustration */
+    .can-container { position: relative; perspective: 1000px; display: flex; justify-content: center; }
+    .can {
+        width: 180px;
+        height: 520px;
+        background: linear-gradient(to right, #9a0011 0%, #E8001A 20%, #FF4500 50%, #FFB800 80%, #b38100 100%);
+        border-radius: 10px 10px 40px 40px;
+        position: relative;
+        animation: float 3s ease-in-out infinite alternate;
+        box-shadow: 0 30px 60px -20px rgba(232,0,26,0.4);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding-top: 60px;
+        overflow: hidden;
+    }
+    .can-top { position: absolute; top: 0; width: 100%; height: 15px; background: #ddd; border-radius: 10px 10px 0 0; border-bottom: 3px solid #999; }
+    .can-label { font-family: 'Bebas Neue'; color: white; font-size: 50px; line-height: 0.8; writing-mode: vertical-rl; transform: rotate(180deg); margin-top: 20px; letter-spacing: 2px; }
+    .can-flavour { font-family: 'Space Mono'; font-size: 10px; color: white; background: rgba(0,0,0,0.3); padding: 4px 10px; margin-top: auto; margin-bottom: 40px; }
+    .bolt-icon { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); opacity: 0.2; font-size: 120px; }
+    .can-shadow { position: absolute; bottom: -50px; width: 150px; height: 30px; background: radial-gradient(ellipse at center, rgba(232,0,26,0.5) 0%, transparent 70%); filter: blur(10px); }
+    .splash-ring { 
+        position: absolute; bottom: -20px; width: 100px; height: 40px; border: 2px solid var(--electric-red); border-radius: 50%; opacity: 0;
+        animation: splash 3s ease-out infinite;
+    }
+    @keyframes float { 0% { transform: translateY(0) rotate(-1deg); } 100% { transform: translateY(-20px) rotate(1deg); } }
+    @keyframes splash { 0% { transform: scale(0.5); opacity: 0; } 50% { opacity: 0.5; } 100% { transform: scale(2.5); opacity: 0; } }
+
+    /* Power Stats Section */
+    #stats { background: var(--deep-navy); position: relative; }
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 24px; margin-top: 60px; }
+    .stat-card { padding: 40px 32px; text-align: center; transition: 0.3s; }
+    .stat-card:hover { transform: translateY(-8px); border-color: rgba(255,255,255,0.2); }
+    .stat-num { font-size: 72px; line-height: 1; margin-bottom: 8px; }
+    .stat-unit { display: block; font-size: 11px; color: var(--muted-text); margin-bottom: 16px; }
+    .stat-name { font-size: 20px; margin-bottom: 12px; display: block; }
+    .stat-desc { font-size: 14px; color: var(--muted-text); }
+    .stat-icon { font-size: 32px; margin-bottom: 16px; display: block; }
+
+    /* Use Cases Section */
+    .use-cases { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 48px; }
+    .case-card { height: 450px; position: relative; overflow: hidden; padding: 40px; display: flex; flex-direction: column; justify-content: flex-end; }
+    .case-card::before { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, var(--energy-black) 20%, transparent 100%); z-index: 1; }
+    .case-card:hover { border: 1px solid var(--electric-red); box-shadow: 0 0 20px rgba(232,0,26,0.2); }
+    .case-content { position: relative; z-index: 2; }
+    .case-card .mono-font { font-size: 12px; margin-bottom: 8px; display: block; }
+    .case-card h3 { font-size: 28px; margin-bottom: 12px; font-family: 'Rajdhani'; }
+    .case-card p { font-size: 15px; color: var(--muted-text); margin-bottom: 20px; }
+    .tag-badge { background: rgba(255,255,255,0.1); padding: 4px 12px; border-radius: 4px; font-size: 11px; font-weight: 700; }
+
+    /* Mission Section */
+    #mission { overflow: hidden; position: relative; }
+    .mission-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+    .mission-stats { display: flex; gap: 40px; margin-top: 40px; }
+    .m-stat h4 { font-size: 32px; color: var(--pure-white); }
+    .m-stat p { font-size: 12px; color: var(--muted-text); }
+    .mission-visual { position: relative; height: 500px; background: linear-gradient(135deg, #FF671F 0%, #FFFFFF 50%, #046A38 100%); border-radius: 24px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+    .mission-visual::after { content: ''; position: absolute; inset: 0; background: rgba(0,0,0,0.4); }
+    .mission-content-visual { position: relative; z-index: 2; text-align: center; }
+    .india-map { position: absolute; opacity: 0.1; width: 120%; top: 50%; left: 50%; transform: translate(-50%, -50%); pointer-events: none; }
+
+    /* Social Proof Marquee */
+    .marquee-container { overflow: hidden; padding: 40px 0; }
+    .marquee { display: flex; gap: 24px; width: max-content; animation: scroll 40s linear infinite; }
+    .marquee.reverse { animation: scroll-reverse 40s linear infinite; margin-top: 24px; }
+    .marquee:hover { animation-play-state: paused; }
+    .review-card { width: 350px; padding: 24px; }
+    .review-header { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+    .avatar { width: 40px; height: 40px; border-radius: 50%; background: var(--electric-red); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; }
+    .stars { color: var(--neon-amber); font-size: 14px; margin-bottom: 8px; display: block; }
+    @keyframes scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+    @keyframes scroll-reverse { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+
+    /* Buy Section */
+    #buy { text-align: center; background: radial-gradient(circle at center, rgba(232,0,26,0.1) 0%, transparent 70%); }
+    .price-badge { background: var(--electric-red); display: inline-block; padding: 8px 24px; margin: 24px 0 60px; font-family: 'Bebas Neue'; font-size: 36px; border-radius: 50px; }
+    .product-grid { display: flex; justify-content: center; gap: 24px; flex-wrap: wrap; }
+    .product-card { width: 340px; padding: 48px 32px; text-align: center; position: relative; }
+    .product-card.featured { transform: scale(1.05); border: 1.5px solid var(--electric-red); box-shadow: 0 0 30px rgba(232,0,26,0.2); }
+    .hot-badge { position: absolute; top: -15px; right: 20px; background: var(--neon-amber); color: var(--energy-black); padding: 4px 12px; font-weight: 700; font-size: 12px; border-radius: 4px; }
+    .prod-title { font-size: 32px; margin-bottom: 8px; }
+    .prod-price { font-size: 48px; color: var(--pure-white); margin-bottom: 24px; display: block; }
+    .prod-list { list-style: none; margin-bottom: 32px; text-align: left; }
+    .prod-list li { margin-bottom: 12px; color: var(--muted-text); font-size: 14px; }
+    .prod-list li i { color: var(--electric-red); margin-right: 8px; }
+    
+    .store-finder { margin-top: 80px; max-width: 500px; margin-inline: auto; }
+    .input-group { display: flex; background: var(--card-bg); border: 1px solid rgba(255,255,255,0.1); border-radius: 50px; padding: 4px; }
+    .input-group input { background: transparent; border: none; padding: 12px 24px; color: white; flex: 1; outline: none; }
+    .input-group button { background: var(--electric-red); border: none; color: white; padding: 0 24px; border-radius: 50px; font-weight: 700; }
+
+    /* FAQ */
+    .faq-container { max-width: 700px; margin: 100px auto 0; text-align: left; }
+    .faq-item { border-bottom: 1px solid rgba(255,255,255,0.05); }
+    .faq-trigger { width: 100%; padding: 24px 0; display: flex; justify-content: space-between; align-items: center; background: none; border: none; color: white; font-family: 'Rajdhani'; font-size: 18px; text-align: left; transition: 0.3s; }
+    .faq-content { max-height: 0; overflow: hidden; transition: 0.3s ease-out; color: var(--muted-text); font-size: 15px; padding-bottom: 0; }
+    .faq-item.active .faq-content { max-height: 150px; padding-bottom: 24px; }
+    .faq-item.active i { transform: rotate(45deg); color: var(--electric-red); }
+
+    /* Newsletter */
+    #newsletter { background: var(--card-bg); position: relative; border-top: 1px solid rgba(255,255,255,0.05); }
+    .news-inner { max-width: 600px; margin: 0 auto; text-align: center; }
+    .social-links { display: flex; justify-content: center; gap: 24px; margin-top: 40px; }
+    .social-links a { font-size: 24px; color: var(--muted-text); transition: 0.3s; }
+    .social-links a:hover { color: var(--electric-red); transform: translateY(-4px); }
+
+    /* Footer */
+    footer { background: var(--deep-navy); padding: 80px 0 40px; border-top: 1px solid var(--electric-red); }
+    .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1.5fr; gap: 40px; margin-bottom: 60px; }
+    .footer-col h4 { font-family: 'Space Mono'; font-size: 11px; color: var(--muted-text); margin-bottom: 24px; }
+    .footer-links { list-style: none; }
+    .footer-links li { margin-bottom: 12px; }
+    .footer-links a { color: var(--muted-text); text-decoration: none; font-size: 14px; transition: 0.3s; }
+    .footer-links a:hover { color: var(--pure-white); }
+    .warning-text { font-size: 11px; color: #666; margin-top: 16px; display: block; }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,0.05); padding-top: 40px; display: flex; justify-content: space-between; font-size: 13px; color: var(--muted-text); }
+
+    /* Mobile Adjustments */
+    #mobile-buy-bar {
+        position: fixed; bottom: -100px; left: 0; width: 100%; background: var(--electric-red); 
+        padding: 16px; z-index: 999; display: flex; justify-content: space-between; align-items: center;
+        transition: 0.5s ease; text-decoration: none; color: white; font-weight: 700;
+    }
+    #mobile-buy-bar.visible { bottom: 0; }
+
+    #toast {
+        position: fixed; bottom: 30px; left: -400px; background: var(--card-bg); border-left: 4px solid var(--electric-red);
+        padding: 16px 24px; border-radius: 8px; z-index: 10001; transition: 0.5s; box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+    #toast.active { left: 30px; }
+
+    @media (max-width: 1024px) {
+        .hero-content h1 { font-size: 72px; }
+        .mission-grid { grid-template-columns: 1fr; gap: 40px; }
+    }
+
+    @media (max-width: 768px) {
+        cursor: default;
+        #cursor-dot { display: none; }
+        * { cursor: auto !important; }
+        .hero-grid { grid-template-columns: 1fr; text-align: center; padding-top: 100px; }
+        .hero-content h1 { font-size: 52px; }
+        .hero-btns { justify-content: center; }
+        .trust-strip { justify-content: center; flex-wrap: wrap; }
+        .can-container { order: -1; transform: scale(0.8); }
+        .stats-grid { grid-template-columns: 1fr 1fr; }
+        .use-cases { grid-template-columns: 1fr; }
+        .product-card.featured { transform: scale(1); }
+        .footer-grid { grid-template-columns: 1fr 1fr; }
+        .nav-links { display: none; }
+        .hero-sub { margin-inline: auto; }
+    }
+</style>
+
+```
+
+```
+<div id="cursor-dot"></div>
+
+<div id="toast">
+    <p id="toast-text" style="font-size: 14px; color: white;"></p>
+</div>
+
+<nav id="navbar">
+    <div class="container nav-inner">
+        <a href="#" class="logo brand-font">CAMPA <span>ENERGY</span></a>
+        <div class="nav-links">
+            <a href="#hero">Power</a>
+            <a href="#stats">Fuel</a>
+            <a href="#mission">Mission</a>
+            <a href="#buy">Find a Can</a>
+            <a href="#buy" class="buy-btn">Buy Now</a>
+        </div>
+        <!-- Mobile Toggle Placeholder -->
+        <div class="mobile-toggle" style="display: none;"><i class="ri-menu-line"></i></div>
+    </div>
+</nav>
+
+<main>
+    <!-- HERO -->
+    <section id="hero">
+        <div class="noise-overlay"></div>
+        <div class="hero-orb-1"></div>
+        <div class="hero-orb-2"></div>
+        <div class="container">
+            <div class="hero-grid">
+                <div class="hero-content">
+                    <span class="eyebrow mono-font">INDIA'S POWER DRINK — ₹30</span>
+                    <h1>UNLEASH<br>THE <span class="gradient-text">POWER</span><br>WITHIN</h1>
+                    <p class="hero-sub">330ml of Mixed Berry fury. Taurine. Caffeine. B-Vitamins. Everything India's achievers need — at a price that respects you.</p>
+                    <div class="hero-btns">
+                        <a href="#buy" class="btn-pill btn-primary">BUY NOW — ₹30</a>
+                        <a href="#buy" class="btn-pill btn-secondary">FIND A STORE →</a>
+                    </div>
+                    <div class="trust-strip mono-font">
+                        <span>⚡ Backed by Reliance</span>
+                        <span>🇮🇳 Made in India</span>
+                        <span>⭐ ₹30 only</span>
+                    </div>
+                </div>
+                <div class="can-container">
+                    <div class="can">
+                        <div class="can-top"></div>
+                        <div class="bolt-icon"><i class="ri-flashlight-fill"></i></div>
+                        <div class="can-label">CAMPA ENERGY</div>
+                        <div class="can-flavour">MIXED BERRY</div>
+                    </div>
+                    <div class="can-shadow"></div>
+                    <div class="splash-ring"></div>
+                    <div class="splash-ring" style="animation-delay: 1.5s;"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- STATS -->
+    <section id="stats" class="section-padding">
+        <div class="container">
+            <div style="text-align: center; margin-bottom: 60px;">
+                <h2 class="reveal" style="font-size: 64px;">WHAT'S INSIDE YOUR CAN</h2>
+                <div style="width: 60px; height: 3px; background: var(--electric-red); margin: 10px auto;"></div>
+                <p class="reveal" style="color: var(--muted-text); margin-top: 20px;">Every ingredient. Every milligram. No secrets.</p>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card glass-card reveal">
+                    <span class="stat-icon" style="color: var(--cool-blue)"><i class="ri-brain-line"></i></span>
+                    <div class="stat-num brand-font" style="color: var(--cool-blue)" data-target="360">0</div>
+                    <span class="stat-unit mono-font">MG PER 100ML</span>
+                    <span class="stat-name tech-font">TAURINE</span>
+                    <p class="stat-desc">Amino acid that fuels your muscles and sharpens your mind.</p>
+                </div>
+                <div class="stat-card glass-card reveal">
+                    <span class="stat-icon" style="color: var(--electric-red)"><i class="ri-flashlight-line"></i></span>
+                    <div class="stat-num brand-font" style="color: var(--electric-red)" data-target="30">0</div>
+                    <span class="stat-unit mono-font">MG PER 100ML</span>
+                    <span class="stat-name tech-font">CAFFEINE</span>
+                    <p class="stat-desc">Pure focus. Zero crash. Natural alertness on demand.</p>
+                </div>
+                <div class="stat-card glass-card reveal">
+                    <span class="stat-icon" style="color: var(--neon-amber)"><i class="ri-pills-line"></i></span>
+                    <div class="stat-num brand-font" style="color: var(--neon-amber)" data-target="5">0</div>
+                    <span class="stat-unit mono-font">VITAMIN COMPLEX</span>
+                    <span class="stat-name tech-font">B2 · B6 · B12 · B5</span>
+                    <p class="stat-desc">Energy metabolism at the cellular level. Real fuel.</p>
+                </div>
+                <div class="stat-card glass-card reveal">
+                    <span class="stat-icon" style="color: #A855F7"><i class="ri-cup-line"></i></span>
+                    <div class="stat-num brand-font" style="color: #A855F7" data-target="100">0</div>
+                    <span class="stat-unit mono-font">BOLD FLAVOUR</span>
+                    <span class="stat-name tech-font">MIXED BERRY</span>
+                    <p class="stat-desc">Naturally flavoured. Intensely refreshing. India's new favourite.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- USE CASES -->
+    <section class="section-padding">
+        <div class="container">
+            <h2 class="reveal" style="font-size: 64px; text-align: center;">YOUR MOMENT. YOUR FUEL.</h2>
+            <div class="use-cases">
+                <div class="case-card glass-card reveal">
+                    <div class="case-content">
+                        <span class="mono-font" style="color: var(--electric-red);">5:00 AM</span>
+                        <h3>Pre-Workout Power</h3>
+                        <p>When the alarm goes off before the world wakes up, Campa Energy is your first rep.</p>
+                        <span class="tag-badge">GYM · SPORTS</span>
+                    </div>
+                </div>
+                <div class="case-card glass-card reveal" style="transition-delay: 0.1s;">
+                    <div class="case-content">
+                        <span class="mono-font" style="color: var(--neon-amber);">11:00 PM</span>
+                        <h3>Deadline Mode</h3>
+                        <p>Presentation at 9 AM. No sleep. No problem. Taurine + Caffeine = your unfair advantage.</p>
+                        <span class="tag-badge">STUDENTS · PROFESSIONALS</span>
+                    </div>
+                </div>
+                <div class="case-card glass-card reveal" style="transition-delay: 0.2s;">
+                    <div class="case-content">
+                        <span class="mono-font" style="color: var(--cool-blue);">RANKED MATCH</span>
+                        <h3>Full Send Gaming</h3>
+                        <p>Every tourney. Every clutch moment. Stay locked, stay sharp, stay in the zone.</p>
+                        <span class="tag-badge">GAMING · ESPORTS</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MISSION -->
+    <section id="mission" class="section-padding" style="background: var(--deep-navy);">
+        <div class="container">
+            <div class="mission-grid">
+                <div class="reveal">
+                    <span class="eyebrow mono-font">OUR MISSION</span>
+                    <h2 style="font-size: 64px; line-height: 1;">BORN IN INDIA.<br>BUILT FOR<br>CHAMPIONS.</h2>
+                    <p style="color: var(--muted-text); margin: 24px 0; max-width: 440px;">Campa has been India's drink since 1977. We're not chasing foreign brands. We're building something better — for every student, every athlete, every grinder who keeps pushing. Backed by Reliance. Priced for Bharat.</p>
+                    <div class="mission-stats tech-font">
+                        <div class="m-stat"><h4>1977</h4><p>YEAR FOUNDED</p></div>
+                        <div class="m-stat"><h4>₹30</h4><p>FOR EVERYONE</p></div>
+                        <div class="m-stat"><h4>24x</h4><p>PACK VALUE</p></div>
+                    </div>
+                    <a href="#" style="color: var(--electric-red); text-decoration: none; font-weight: 700; margin-top: 32px; display: inline-block;">OUR STORY →</a>
+                </div>
+                <div class="mission-visual reveal">
+                    <img src="[https://upload.wikimedia.org/wikipedia/commons/e/e4/India_location_map.svg](https://upload.wikimedia.org/wikipedia/commons/e/e4/India_location_map.svg)" class="india-map" alt="India">
+                    <div class="mission-content-visual">
+                        <i class="ri-flashlight-fill" style="font-size: 80px; color: white; display: block;"></i>
+                        <h3 class="brand-font" style="font-size: 48px;">RELIANCE BACKED</h3>
+                        <span class="tag-badge" style="background: white; color: black;">ATMANIRBHAR BEVERAGE</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- REVIEWS -->
+    <section class="section-padding" style="overflow: hidden;">
+        <div class="container">
+            <h2 class="reveal" style="text-align: center; font-size: 56px; margin-bottom: 40px;">INDIA IS TALKING</h2>
+            <div class="marquee-container">
+                <div class="marquee" id="marquee1">
+                    <!-- Content will be duplicated in JS -->
+                </div>
+                <div class="marquee reverse" id="marquee2">
+                    <!-- Content will be duplicated in JS -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BUY -->
+    <section id="buy" class="section-padding">
+        <div class="container">
+            <h2 class="reveal" style="font-size: 80px;">READY TO <br><span class="gradient-text">POWER UP?</span></h2>
+            <div class="price-badge reveal">₹30 PER CAN</div>
+
+            <div class="product-grid">
+                <div class="product-card glass-card reveal">
+                    <h3 class="prod-title">SINGLE CAN</h3>
+                    <span class="prod-price">₹30</span>
+                    <ul class="prod-list">
+                        <li><i class="ri-check-line"></i> 330ml Sleek Can</li>
+                        <li><i class="ri-check-line"></i> Mixed Berry Flavour</li>
+                        <li><i class="ri-check-line"></i> Instant Energy Boost</li>
+                    </ul>
+                    <a href="#" class="btn-pill btn-primary" style="width: 100%; justify-content: center;">ORDER NOW</a>
+                </div>
+                <div class="product-card glass-card featured reveal">
+                    <div class="hot-badge">BEST VALUE</div>
+                    <h3 class="prod-title">24 CANS PACK</h3>
+                    <span class="prod-price">₹720 <small style="font-size: 16px; text-decoration: line-through; opacity: 0.5;">₹750</small></span>
+                    <ul class="prod-list">
+                        <li><i class="ri-check-line"></i> Bulk Savings (Save ₹30)</li>
+                        <li><i class="ri-check-line"></i> Free Delivery</li>
+                        <li><i class="ri-check-line"></i> Never Run Out</li>
+                    </ul>
+                    <a href="#" class="btn-pill btn-primary" style="width: 100%; justify-content: center; transform: scale(1.1);">GET THE PACK</a>
+                    <p style="font-size: 11px; margin-top: 15px; color: var(--neon-amber);">⚡ 14 people viewing this right now</p>
+                </div>
+                <div class="product-card glass-card reveal">
+                    <h3 class="prod-title">TRIAL PACK</h3>
+                    <span class="prod-price">₹90</span>
+                    <ul class="prod-list">
+                        <li><i class="ri-check-line"></i> 3 Cans</li>
+                        <li><i class="ri-check-line"></i> Try before bulk</li>
+                        <li><i class="ri-check-line"></i> Zero Commitment</li>
+                    </ul>
+                    <a href="#" class="btn-pill btn-secondary" style="width: 100%; justify-content: center;">TRY NOW</a>
+                </div>
+            </div>
+
+            <div class="store-finder reveal">
+                <p style="margin-bottom: 16px; color: var(--muted-text);">Or find a store near you:</p>
+                <div class="input-group">
+                    <input type="text" placeholder="Enter your city or PIN code">
+                    <button class="tech-font">FIND →</button>
+                </div>
+                <p style="font-size: 12px; margin-top: 12px; color: var(--muted-text);">Available at JioMart, D-Mart, and local Kirana stores</p>
+            </div>
+
+            <!-- FAQ -->
+            <div class="faq-container reveal">
+                <div class="faq-item">
+                    <button class="faq-trigger">Is Campa Energy safe? <i class="ri-add-line"></i></button>
+                    <div class="faq-content">Yes — at recommended consumption (1-2 cans/day). Not for under-18s, pregnant women, or those sensitive to caffeine.</div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-trigger">How is it different from other brands? <i class="ri-add-line"></i></button>
+                    <div class="faq-content">Indian-made, ₹30 vs ₹150, same world-class energising formula. We pride ourselves on offering high performance at an honest price.</div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-trigger">Where can I buy it? <i class="ri-add-line"></i></button>
+                    <div class="faq-content">Campa Energy is available nationwide at JioMart, D-Mart, Reliance Retail outlets, and your local neighbourhood stores.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NEWSLETTER -->
+    <section id="newsletter" class="section-padding">
+        <div class="container">
+            <div class="news-inner">
+                <i class="ri-flashlight-fill" style="font-size: 48px; color: var(--electric-red);"></i>
+                <h2 style="font-size: 56px;">JOIN THE POWER TRIBE</h2>
+                <p style="margin-bottom: 32px; color: var(--muted-text);">Get launch deals, exclusive offers, and energy tips delivered straight to you.</p>
+                <div class="input-group" style="max-width: 500px; margin: 0 auto;">
+                    <input type="email" placeholder="your@email.com">
+                    <button class="tech-font">JOIN FREE →</button>
+                </div>
+                <p style="font-size: 11px; margin-top: 16px; color: #555;">🔒 No spam. We respect your inbox.</p>
+                
+                <div class="social-links">
+                    <a href="#"><i class="ri-instagram-line"></i></a>
+                    <a href="#"><i class="ri-youtube-line"></i></a>
+                    <a href="#"><i class="ri-twitter-x-line"></i></a>
+                    <a href="#"><i class="ri-whatsapp-line"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <a href="#" class="logo brand-font" style="font-size: 24px;">CAMPA <span>ENERGY</span></a>
+                <p style="font-size: 13px; color: var(--muted-text); margin-top: 12px;">THE POWER IS YOURS</p>
+                <p style="font-size: 12px; color: #555; margin-top: 8px;">A Reliance Consumer Products brand</p>
+            </div>
+            <div class="footer-col">
+                <h4>PRODUCT</h4>
+                <ul class="footer-links">
+                    <li><a href="#">Mixed Berry Can</a></li>
+                    <li><a href="#">24-Pack Value</a></li>
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="#">Ingredients</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>COMPANY</h4>
+                <ul class="footer-links">
+                    <li><a href="#">Our Story</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Press</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>LEGAL</h4>
+                <ul class="footer-links">
+                    <li><a href="#">Terms of Service</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                </ul>
+                <span class="warning-text">⚠️ Not recommended for children, pregnant or lactating women, or caffeine sensitive persons.</span>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2025 Campa Beverages Pvt. Ltd. | Reliance Consumer Products Ltd.</p>
+            <p>Made with pride in India 🇮🇳</p>
+        </div>
+    </div>
+</footer>
+
+<a href="#buy" id="mobile-buy-bar">
+    <span>Campa Energy ₹30</span>
+    <span>ORDER NOW →</span>
+</a>
+
+<script>
+    // Custom Cursor Lerp
+    const cursorDot = document.getElementById('cursor-dot');
+    let cursorX = 0, cursorY = 0;
+    let dotX = 0, dotY = 0;
+
+    window.addEventListener('mousemove', (e) => {
+        cursorX = e.clientX;
+        cursorY = e.clientY;
+    });
+
+    function animateCursor() {
+        dotX += (cursorX - dotX) * 0.2;
+        dotY += (cursorY - dotY) * 0.2;
+        cursorDot.style.left = dotX + 'px';
+        cursorDot.style.top = dotY + 'px';
+        requestAnimationFrame(animateCursor);
+    }
+    animateCursor();
+
+    // Navbar Scroll Effect
+    window.addEventListener('scroll', () => {
+        const nav = document.getElementById('navbar');
+        const buyBar = document.getElementById('mobile-buy-bar');
+        
+        if (window.scrollY > 80) {
+            nav.classList.add('scrolled');
+        } else {
+            nav.classList.remove('scrolled');
+        }
+
+        // Mobile Buy Bar Toggle
+        if (window.innerWidth < 768) {
+            if (window.scrollY > 500 && (window.innerHeight + window.scrollY) < document.body.offsetHeight - 200) {
+                buyBar.classList.add('visible');
+            } else {
+                buyBar.classList.remove('visible');
+            }
+        }
+    });
+
+    // Reveal Animations
+    const observerOptions = { threshold: 0.15 };
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('active');
+                // Counter animation trigger
+                if (entry.target.querySelector('.stat-num')) {
+                    animateCounters(entry.target);
+                }
+            }
+        });
+    }, observerOptions);
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Counter Animation
+    function animateCounters(container) {
+        const num = container.querySelector('.stat-num');
+        if (num.dataset.animated) return;
+        const target = +num.dataset.target;
+        const duration = 2000;
+        const startTime = performance.now();
+
+        function update(now) {
+            const elapsed = now - startTime;
+            const progress = Math.min(elapsed / duration, 1);
+            num.innerText = Math.floor(progress * target) + (target === 100 ? '%' : '');
+            if (progress < 1) requestAnimationFrame(update);
+        }
+        requestAnimationFrame(update);
+        num.dataset.animated = true;
+    }
+
+    // Marquee Content
+    const reviews = [
+        { name: "Rohan", handle: "@rohan_lifts", text: "Bhai this thing is insane 🔥 Pre-workout game changed" },
+        { name: "Arun", handle: "@gaming_arun", text: "₹30 mein itna? Red Bull bhaad mein jao" },
+        { name: "Priya", handle: "@priya_student", text: "Exams week survival kit: Campa Energy + notes." },
+        { name: "Sneha", handle: "@fitness_sneha", text: "Mixed Berry taste is actually fire, no kidding" },
+        { name: "Vikash", handle: "@vikash_runs", text: "Finally an Indian drink that doesn't taste like medicine" },
+        { name: "Arjun", handle: "@dev_arjun", text: "3 AM coding session ke liye perfect" }
+    ];
+
+    function populateMarquee(id, items) {
+        const el = document.getElementById(id);
+        const content = items.map(r => `
+            <div class="review-card glass-card">
+                <div class="review-header">
+                    <div class="avatar">${r.name[0]}</div>
+                    <div>
+                        <p style="font-weight:700; font-size:14px;">${r.name}</p>
+                        <p style="color:var(--muted-text); font-size:12px;">${r.handle}</p>
+                    </div>
+                </div>
+                <span class="stars">⭐⭐⭐⭐⭐</span>
+                <p style="font-size: 14px;">"${r.text}"</p>
+            </div>
+        `).join('');
+        el.innerHTML = content + content; // Duplicate for infinite effect
+    }
+
+    populateMarquee('marquee1', reviews);
+    populateMarquee('marquee2', [...reviews].reverse());
+
+    // FAQ Toggles
+    document.querySelectorAll('.faq-trigger').forEach(trigger => {
+        trigger.addEventListener('click', () => {
+            const item = trigger.parentElement;
+            item.classList.toggle('active');
+        });
+    });
+
+    // Social Proof Toast
+    const toastNames = ["Rohan from Mumbai", "Anjali from Delhi", "Vikram from Bangalore", "Suresh from Pune"];
+    const toast = document.getElementById('toast');
+    const toastText = document.getElementById('toast-text');
+
+    setTimeout(() => {
+        const randomName = toastNames[Math.floor(Math.random() * toastNames.length)];
+        toastText.innerHTML = `🔥 <strong>${randomName}</strong> just ordered a 24-pack!`;
+        toast.classList.add('active');
+        setTimeout(() => toast.classList.remove('active'), 5000);
+    }, 8000);
+</script>
+
+```
